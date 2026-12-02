@@ -1,0 +1,9 @@
+.pytest_cache/
+__pycache__/
+.venv/
+artifacts/
+reports/
+agent_audit.jsonl
+data/*.csv
+data/*.parquet
+compliance/evidence/bundle.json

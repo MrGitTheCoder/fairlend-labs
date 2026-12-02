@@ -1,0 +1,25 @@
+system: fairlend-credit-model
+version: 0.1
+requirements:
+  - id: FAIR-001
+    principle: fairness
+    norm: "Creditworthy applicants are approved at similar rates across gender"
+    metric: true_positive_rate_difference
+    sensitive_feature: gender
+    threshold: 0.05
+    owner: ml-lead
+    review: monthly
+  - id: FAIR-002
+    principle: fairness
+    norm: "No racial or ethnic group is systematically disadvantaged"
+    metric: true_positive_rate_difference
+    sensitive_feature: race_ethnicity_proxy
+    threshold: 0.05
+    owner: ml-lead
+    review: monthly
+  - id: PRIV-001
+    principle: privacy
+    norm: "No contact-list or SMS data in features"
+    forbidden_features: [contacts_count, sms_keywords, call_log_stats]
+    owner: data-eng
+    review: every-release

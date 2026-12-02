@@ -1,0 +1,16 @@
+controls:
+  - id: C-ECOA-01
+    source: "ECOA / Regulation B — no discrimination"
+    nist_rmf: MEASURE
+    check: "python -m pytest -q tests/test_ethics.py"
+    evidence: "artifacts/eval_predictions.parquet"
+  - id: C-RISK-01
+    source: "NIST AI RMF MAP / Colorado ADMT notice and review"
+    nist_rmf: MAP
+    check: "python ethics/risk_report.py"
+    evidence: "ethics/impact_assessment.yaml"
+  - id: C-DOC-01
+    source: "EU AI Act technical documentation"
+    nist_rmf: GOVERN
+    check: "python compliance/check_docs.py"
+    evidence: ["MODEL_CARD.md", "data/DATASHEET.md"]

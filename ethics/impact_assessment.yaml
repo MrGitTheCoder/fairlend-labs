@@ -1,0 +1,31 @@
+system: fairlend-credit-model
+version: 0.1
+automation: "decision support; human review for rejections near threshold"
+risks:
+  - id: R1
+    harm: "Rural applicants wrongly rejected"
+    type: allocative
+    group: rural applicants
+    likelihood: 4
+    severity: 4
+    mitigation: "Collect rural data; FAIR-002 test by region"
+    owner: ml-lead
+    status: open
+  - id: R2
+    harm: "Rejections without explanation"
+    type: allocative
+    group: all applicants
+    likelihood: 4
+    severity: 3
+    mitigation: "Bilingual reason codes; appeal flow"
+    owner: product
+    status: in_progress
+  - id: R3
+    harm: "Personal data leaked"
+    type: privacy
+    group: all applicants
+    likelihood: 2
+    severity: 5
+    mitigation: "Encryption, access control"
+    owner: platform
+    status: done
